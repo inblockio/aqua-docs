@@ -78,7 +78,7 @@ const VALUE_CARDS = [
   {
     icon: Globe,
     title: "Open by design",
-    body: "An open standard with open-source implementations. Only hashes ever need to leave your hands, so the data itself stays private and under your control.",
+    body: "An open protocol, proposed as a standard, with open-source implementations. Only hashes ever need to leave your hands, so the data itself stays private and under your control.",
   },
 ]
 
@@ -389,7 +389,7 @@ export default function HomePage() {
               >
                 inblock.io
               </a>{" "}
-              and published as a proposed open standard.
+              and published as an open protocol, proposed as a standard.
             </p>
             <p className="text-xs text-slate-400 dark:text-white/25">
               © 2026 inblock.io assets GmbH
