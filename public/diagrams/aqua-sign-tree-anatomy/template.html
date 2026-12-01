@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aqua Sign Tree Anatomy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column. First the shape every Aqua tree shares, then one tree diagram per product drawn from a real export, then the decision and the comparison. */
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --fg:#1b1f1d; --muted:#5d6661; --line:#cdd3cf;
+  --suite:#b4531f; --local:#2f6a9a; --node:#2d7d5a;
+  --sig:#7a4fa3; --tsa:#1f7f8c; --anchor:#a07a12;
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141816; --surface:#1c211f; --fg:#e6ebe8; --muted:#9aa49f; --line:#3a423e;
+  --suite:#e58a55; --local:#6fa8d8; --node:#5fc097; --sig:#b892dc; --tsa:#5cc4cf; --anchor:#e0b84a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141816; --surface:#1c211f; --fg:#e6ebe8; --muted:#9aa49f; --line:#3a423e;
+  --suite:#e58a55; --local:#6fa8d8; --node:#5fc097; --sig:#b892dc; --tsa:#5cc4cf; --anchor:#e0b84a; color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:44px}
+header h1{font-family:var(--font-display);font-size:clamp(1.7rem,3.5vw,2.4rem);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;max-width:70ch;color:var(--muted)}
+h2{font-family:var(--font-display);font-size:1.35rem;margin:0 0 6px;text-wrap:balance}
+.lede{margin:0 0 14px;max-width:72ch;color:var(--muted)}
+section{display:grid;gap:4px;min-width:0}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:12px;min-width:0}
+.scroll{overflow-x:auto}
+svg{display:block;height:auto;font-family:var(--font-body);color:var(--fg)}
+.scroll svg{max-width:none}
+svg .mono{font-family:var(--font-mono)}
+figcaption{font-size:.9rem;color:var(--muted);max-width:82ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.86rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:16px;height:12px;border-radius:3px;border:2px solid currentColor;display:inline-block}
+.pill{width:22px;height:12px;border-radius:6px;border:2px solid currentColor;display:inline-block}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:.78rem;padding:1px 8px;border-radius:99px;border:1px solid currentColor;vertical-align:2px;margin-right:6px}
+.suite{color:var(--suite)} .local{color:var(--local)} .node{color:var(--node)}
+.src{font-size:.82rem;color:var(--muted)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.88rem}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-family:var(--font-display);font-weight:600}
+td:first-child{font-weight:500;width:18%}
+code{font-family:var(--font-mono);font-size:.85em}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.notes div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:.9rem;min-width:0}
+.notes b{display:block;margin-bottom:4px}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>How an Aqua Sign workflow is built from Aqua trees</h1>
+  <p>Each box is one revision; a column of boxes is one tree, oldest at the top. The Aqua Sign and Aqua Fire diagrams are generated from real exports of each product, so every box is a revision that exists in those files.</p>
+</header>
+
+<div class="legend" aria-label="Legend">
+  <span style="color:var(--anchor)"><i class="sw"></i><code>anchor</code> revision: links (structural or compositional)</span>
+  <span><i class="sw"></i><code>object</code> revision: a payload checked by its template</span>
+  <span style="color:var(--sig)"><i class="pill"></i><code>signature</code>: a leaf on the revision it signs</span>
+  <span style="color:var(--tsa)"><i class="pill"></i><code>timestamp</code>: a leaf too</span>
+  <span><svg width="36" height="10" aria-hidden="true"><line x1="0" y1="5" x2="36" y2="5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/></svg>named by tip in the payload</span>
+  <span style="color:var(--anchor)"><svg width="36" height="10" aria-hidden="true"><line x1="0" y1="5" x2="36" y2="5" stroke="currentColor" stroke-width="2"/></svg>compositional link (an anchor)</span>
+</div>
+
+<section>
+  <h2>Every Aqua tree starts the same way</h2>
+  <p class="lede">The first revision of every tree in both exports is an <code>anchor</code> whose one structural link names the tree's template. Content comes after it as <code>object</code> revisions, each pointing at the one before. Signatures and timestamps do not move the chain on: they hang off the revision they cover.</p>
+  <figure>
+    <div class="scroll">{{GENERIC}}</div>
+    <figcaption>An anchor can also come later in the chain, holding compositional links to other trees. Aqua Fire uses that to tie its workflow to the PDF and the signers tree.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="tag suite">aqua-suite</span>Aqua Sign</h2>
+  <p class="lede">One workflow tree carries everything. Each step is a new AquaSign object revision, and the person acting signs that revision with their own key; the Sign module countersigns every one. Four revisions also carry a DigiCert TSA timestamp.</p>
+  <figure>
+    <div class="scroll wide">{{SUITE}}</div>
+    <figcaption>Generated from the real Aqua Sign export in aquafier-rs <code>tests/fixtures/aqua-suite/v1</code> (aqua-suite <code>6307e5a4</code>): 19 revisions in the workflow tree = 1 anchor + 5 objects + 9 signatures + 4 timestamps. The phone signer is resolved through <code>email_signer_map</code> to a wallet that signs. In this export the comment is a placement in the payload; newer suite code (<code>41ab0d2</code>) also writes stamps and comments as their own AquaStamp / AquaComment trees, named by <code>mark_tip</code>.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="tag local">aquafier-rs</span>Aqua Fire, own store</h2>
+  <p class="lede">Three trees. The signers sign the MultiSigner tree, not the workflow. The workflow tree ends with a link anchor pointing at the PDF and the signers tree, and is built again from a new genesis on every signature, so only the newest version is exported.</p>
+  <figure>
+    <div class="scroll wide">{{FIRE}}</div>
+    <figcaption>Generated from the real Aqua Fire export in aqua-suite <code>tests/fixtures/aqua-fire/v1</code> (aquafier-rs <code>cfa0df8</code>, dev, 23 Nov 2026): a two-signer workflow, both signers by wallet. The workflow and file trees carry no signature of their own; saved signature images are separate file trees (anchor, object), not drawn.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="tag node">aquafier-rs · AS-REQ-0062</span>Aqua Fire, shared node</h2>
+  <p class="lede">The same three trees, kept in the creator's <code>AquaSign</code> folder on the node, and grown only by appending: one workflow revision per signature, one signers revision when an e-mail signer is authorized. No link anchor; the payload names each tree by tip.</p>
+  <figure>
+    <div class="scroll wide">{{NODE}}</div>
+    <figcaption>Drawn from the code on <code>feat/node-s4-workflows</code> (<code>on_node.rs</code>), not from an export: there is no exported node workflow yet. Co-signers find the workflow through a pointer file in their own space (not drawn).</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Side by side</h2>
+  <figure>
+    <div class="scroll">
+    <table>
+      <thead><tr><th></th><th class="suite">Aqua Sign</th><th class="local">Aqua Fire, own store</th><th class="node">Aqua Fire, shared node</th></tr></thead>
+      <tbody>
+        <tr><td>First revision of every tree</td><td colspan="3"><code>anchor</code> genesis, structurally linking the tree's template</td></tr>
+        <tr><td>Trees</td><td>file, workflow (newer code: plus one per stamp or comment)</td><td>file, workflow, MultiSigner, one per mark</td><td>file, workflow, MultiSigner, one per mark</td></tr>
+        <tr><td>Where a signer's signature goes</td><td>on the workflow object revision holding their placements</td><td>on the MultiSigner tree</td><td>on the MultiSigner tree</td></tr>
+        <tr><td>Who else signs</td><td>the Sign module, every revision</td><td>the server, on mark objects</td><td>the server, on mark objects</td></tr>
+        <tr><td>How the workflow grows</td><td>one object revision per step, same genesis</td><td>a new genesis per signature, then a link anchor</td><td>one object revision per signature, same genesis</td></tr>
+        <tr><td>How trees are tied</td><td>by tip in the payload</td><td>by tip, plus a compositional link anchor</td><td>by tip only</td></tr>
+        <tr><td>Timestamps</td><td>DigiCert TSA leaves on most revisions</td><td>none in this export</td><td>none by default</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </figure>
+</section>
+
+<div class="notes">
+  <div><b>Read from</b>The two export fixtures, aqua-suite <code>crates/aqua-suite-core/src/document.rs</code> and <code>crates/aqua-sign/src/lib.rs</code> (<code>41ab0d2</code>), aquafier-rs <code>marks.rs</code>, <code>routes.rs</code>, <code>on_node.rs</code> (<code>89a90b5e</code>), and the SDK's <code>AnyRevision</code>.</div>
+  <div><b>Not drawn</b>Template trees shipped beside each export, the service card, saved signature trees, and the signing order and deadline rules, which decide who may sign next but not the shape of the trees.</div>
+</div>
+</div>
+</body>
+</html>
