@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aqua Sign Tree Anatomy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column. First the shape every Aqua tree shares, then one tree diagram per product drawn from a real export, then the decision and the comparison. */
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --fg:#1b1f1d; --muted:#5d6661; --line:#cdd3cf;
+  --suite:#b4531f; --local:#2f6a9a; --node:#2d7d5a;
+  --sig:#7a4fa3; --tsa:#1f7f8c; --anchor:#a07a12;
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141816; --surface:#1c211f; --fg:#e6ebe8; --muted:#9aa49f; --line:#3a423e;
+  --suite:#e58a55; --local:#6fa8d8; --node:#5fc097; --sig:#b892dc; --tsa:#5cc4cf; --anchor:#e0b84a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141816; --surface:#1c211f; --fg:#e6ebe8; --muted:#9aa49f; --line:#3a423e;
+  --suite:#e58a55; --local:#6fa8d8; --node:#5fc097; --sig:#b892dc; --tsa:#5cc4cf; --anchor:#e0b84a; color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:44px}
+header h1{font-family:var(--font-display);font-size:clamp(1.7rem,3.5vw,2.4rem);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;max-width:70ch;color:var(--muted)}
+h2{font-family:var(--font-display);font-size:1.35rem;margin:0 0 6px;text-wrap:balance}
+.lede{margin:0 0 14px;max-width:72ch;color:var(--muted)}
+section{display:grid;gap:4px;min-width:0}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:12px;min-width:0}
+.scroll{overflow-x:auto}
+svg{display:block;height:auto;font-family:var(--font-body);color:var(--fg)}
+.scroll svg{max-width:none}
+svg .mono{font-family:var(--font-mono)}
+figcaption{font-size:.9rem;color:var(--muted);max-width:82ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.86rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:16px;height:12px;border-radius:3px;border:2px solid currentColor;display:inline-block}
+.pill{width:22px;height:12px;border-radius:6px;border:2px solid currentColor;display:inline-block}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:.78rem;padding:1px 8px;border-radius:99px;border:1px solid currentColor;vertical-align:2px;margin-right:6px}
+.suite{color:var(--suite)} .local{color:var(--local)} .node{color:var(--node)}
+.src{font-size:.82rem;color:var(--muted)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.88rem}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-family:var(--font-display);font-weight:600}
+td:first-child{font-weight:500;width:18%}
+code{font-family:var(--font-mono);font-size:.85em}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.notes div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:.9rem;min-width:0}
+.notes b{display:block;margin-bottom:4px}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>How an Aqua Sign workflow is built from Aqua trees</h1>
+  <p>Each box is one revision; a column of boxes is one tree, oldest at the top. The Aqua Sign and Aqua Fire diagrams are generated from real exports of each product, so every box is a revision that exists in those files.</p>
+</header>
+
+<div class="legend" aria-label="Legend">
+  <span style="color:var(--anchor)"><i class="sw"></i><code>anchor</code> revision: links (structural or compositional)</span>
+  <span><i class="sw"></i><code>object</code> revision: a payload checked by its template</span>
+  <span style="color:var(--sig)"><i class="pill"></i><code>signature</code>: a leaf on the revision it signs</span>
+  <span style="color:var(--tsa)"><i class="pill"></i><code>timestamp</code>: a leaf too</span>
+  <span><svg width="36" height="10" aria-hidden="true"><line x1="0" y1="5" x2="36" y2="5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/></svg>named by tip in the payload</span>
+  <span style="color:var(--anchor)"><svg width="36" height="10" aria-hidden="true"><line x1="0" y1="5" x2="36" y2="5" stroke="currentColor" stroke-width="2"/></svg>compositional link (an anchor)</span>
+</div>
+
+<section>
+  <h2>Every Aqua tree starts the same way</h2>
+  <p class="lede">The first revision of every tree in both exports is an <code>anchor</code> whose one structural link names the tree's template. Content comes after it as <code>object</code> revisions, each pointing at the one before. Signatures and timestamps do not move the chain on: they hang off the revision they cover.</p>
+  <figure>
+    <div class="scroll"><svg viewBox="0 0 732 520" width="732" height="520" role="img" aria-label="Every Aqua tree starts with an anchor genesis that links its template, then object revisions; signatures and timestamps hang off a revision as leaves; an optional anchor links other trees.">
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="g0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--anchor)"/></marker></defs>
+<text x="16" y="30" font-size="12.5" font-weight="600" fill="currentColor">Any Aqua tree</text>
+<rect x="16" y="64" width="236" height="48" rx="7" fill="var(--surface)" stroke="var(--anchor)" stroke-width="2"/>
+<text x="28" y="82" class="mono" font-size="10.5" fill="var(--anchor)">anchor · genesis</text>
+<text x="28" y="100" font-size="12" fill="currentColor">structural link → its template</text>
+<line x1="30" y1="112" x2="30" y2="174" stroke="currentColor" stroke-width="1.4" marker-end="url(#m0)"/>
+<rect x="16" y="176" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="28" y="194" class="mono" font-size="10.5" fill="var(--muted)">object · revision 1</text>
+<text x="28" y="212" font-size="12" fill="currentColor">payload, checked by the template</text>
+<line x1="56" y1="224" x2="56" y2="234" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="46" y="234" width="72" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="82" y="248" font-size="10.5" text-anchor="middle" fill="var(--sig)">signature</text>
+<line x1="133.6" y1="224" x2="133.6" y2="234" stroke="var(--tsa)" stroke-width="1.4"/>
+<rect x="123.6" y="234" width="72" height="20" rx="10" fill="var(--surface)" stroke="var(--tsa)" stroke-width="1.6"/>
+<text x="159" y="248" font-size="10.5" text-anchor="middle" fill="var(--tsa)">timestamp</text>
+<line x1="30" y1="224" x2="30" y2="286" stroke="currentColor" stroke-width="1.4" marker-end="url(#m0)"/>
+<rect x="16" y="288" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="28" y="306" class="mono" font-size="10.5" fill="var(--muted)">object · revision 2</text>
+<text x="28" y="324" font-size="12" fill="currentColor">next payload (previous_revision)</text>
+<line x1="56" y1="336" x2="56" y2="346" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="46" y="346" width="72" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="82" y="360" font-size="10.5" text-anchor="middle" fill="var(--sig)">signature</text>
+<line x1="30" y1="336" x2="30" y2="398" stroke="currentColor" stroke-width="1.4" marker-end="url(#m0)"/>
+<rect x="16" y="400" width="236" height="48" rx="7" fill="var(--surface)" stroke="var(--anchor)" stroke-width="2"/>
+<text x="28" y="418" class="mono" font-size="10.5" fill="var(--anchor)">anchor · links (optional)</text>
+<text x="28" y="436" font-size="12" fill="currentColor">links to other trees</text>
+<text x="376" y="30" font-size="12.5" font-weight="600" fill="currentColor">Another tree</text>
+<rect x="376" y="400" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="388" y="418" class="mono" font-size="10.5" fill="var(--muted)">its tip</text>
+<text x="388" y="436" font-size="12" fill="currentColor">any revision of it</text>
+<path d="M252 424.0 L376 424.0" fill="none" stroke="var(--anchor)" stroke-width="2" marker-end="url(#g0)"/>
+<text x="314" y="417" font-size="10.5" text-anchor="middle" fill="var(--muted)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">compositional link</text>
+</svg></div>
+    <figcaption>An anchor can also come later in the chain, holding compositional links to other trees. Aqua Fire uses that to tie its workflow to the PDF and the signers tree.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="tag suite">aqua-suite</span>Aqua Sign</h2>
+  <p class="lede">One workflow tree carries everything. Each step is a new AquaSign object revision, and the person acting signs that revision with their own key; the Sign module countersigns every one. Four revisions also carry a DigiCert TSA timestamp.</p>
+  <figure>
+    <div class="scroll wide"><svg viewBox="0 0 1092 744" width="1092" height="744" role="img" aria-label="Aqua Sign export: the file tree and one workflow tree of an anchor genesis and five AquaSign object revisions, each signed by the Sign module and the signer, four with a TSA timestamp.">
+<defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--anchor)"/></marker></defs>
+<text x="16" y="30" font-size="12.5" font-weight="600" fill="currentColor">File tree · fixture.pdf</text>
+<rect x="16" y="64" width="236" height="48" rx="7" fill="var(--surface)" stroke="var(--anchor)" stroke-width="2"/>
+<text x="28" y="82" class="mono" font-size="10.5" fill="var(--anchor)">anchor · genesis</text>
+<text x="28" y="100" font-size="12" fill="currentColor">structural link → file template</text>
+<line x1="30" y1="112" x2="30" y2="174" stroke="currentColor" stroke-width="1.4" marker-end="url(#m1)"/>
+<rect x="16" y="176" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="28" y="194" class="mono" font-size="10.5" fill="var(--muted)">object · file</text>
+<text x="28" y="212" font-size="12" fill="currentColor">hash of the PDF bytes</text>
+<line x1="56" y1="224" x2="56" y2="234" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="46" y="234" width="84" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="88" y="248" font-size="10.5" text-anchor="middle" fill="var(--sig)">Sign module</text>
+<text x="376" y="30" font-size="12.5" font-weight="600" fill="currentColor">Workflow tree · AquaSign (19 revisions)</text>
+<rect x="376" y="64" width="236" height="48" rx="7" fill="var(--surface)" stroke="var(--anchor)" stroke-width="2"/>
+<text x="388" y="82" class="mono" font-size="10.5" fill="var(--anchor)">anchor · genesis</text>
+<text x="388" y="100" font-size="12" fill="currentColor">structural link → AquaSign template</text>
+<line x1="390" y1="112" x2="390" y2="174" stroke="currentColor" stroke-width="1.4" marker-end="url(#m1)"/>
+<rect x="376" y="176" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="388" y="194" class="mono" font-size="10.5" fill="var(--muted)">object · AquaSign · draft</text>
+<text x="388" y="212" font-size="12" fill="currentColor">status draft · no placements</text>
+<line x1="416" y1="224" x2="416" y2="234" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="406" y="234" width="84" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="448" y="248" font-size="10.5" text-anchor="middle" fill="var(--sig)">Sign module</text>
+<line x1="390" y1="224" x2="390" y2="286" stroke="currentColor" stroke-width="1.4" marker-end="url(#m1)"/>
+<rect x="376" y="288" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="388" y="306" class="mono" font-size="10.5" fill="var(--muted)">object · AquaSign · send</text>
+<text x="388" y="324" font-size="12" fill="currentColor">status pending · 0 placements</text>
+<line x1="416" y1="336" x2="416" y2="346" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="406" y="346" width="84" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="448" y="360" font-size="10.5" text-anchor="middle" fill="var(--sig)">Sign module</text>
+<line x1="506.4" y1="336" x2="506.4" y2="346" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="496.4" y="346" width="116" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="555" y="360" font-size="10.5" text-anchor="middle" fill="var(--sig)">sender (passkey)</text>
+<line x1="628.8" y1="336" x2="628.8" y2="346" stroke="var(--tsa)" stroke-width="1.4"/>
+<rect x="618.8" y="346" width="97" height="20" rx="10" fill="var(--surface)" stroke="var(--tsa)" stroke-width="1.6"/>
+<text x="667" y="360" font-size="10.5" text-anchor="middle" fill="var(--tsa)">TSA timestamp</text>
+<line x1="390" y1="336" x2="390" y2="398" stroke="currentColor" stroke-width="1.4" marker-end="url(#m1)"/>
+<rect x="376" y="400" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="388" y="418" class="mono" font-size="10.5" fill="var(--muted)">object · AquaSign · signature 1</text>
+<text x="388" y="436" font-size="12" fill="currentColor">status pending · 1 placement</text>
+<line x1="416" y1="448" x2="416" y2="458" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="406" y="458" width="116" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="464" y="472" font-size="10.5" text-anchor="middle" fill="var(--sig)">sender (passkey)</text>
+<line x1="538.4" y1="448" x2="538.4" y2="458" stroke="var(--tsa)" stroke-width="1.4"/>
+<rect x="528.4" y="458" width="97" height="20" rx="10" fill="var(--surface)" stroke="var(--tsa)" stroke-width="1.6"/>
+<text x="577" y="472" font-size="10.5" text-anchor="middle" fill="var(--tsa)">TSA timestamp</text>
+<line x1="641.6" y1="448" x2="641.6" y2="458" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="631.6" y="458" width="84" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="674" y="472" font-size="10.5" text-anchor="middle" fill="var(--sig)">Sign module</text>
+<line x1="390" y1="448" x2="390" y2="510" stroke="currentColor" stroke-width="1.4" marker-end="url(#m1)"/>
+<rect x="376" y="512" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="388" y="530" class="mono" font-size="10.5" fill="var(--muted)">object · AquaSign · signature 2</text>
+<text x="388" y="548" font-size="12" fill="currentColor">status pending · 2 placements</text>
+<line x1="416" y1="560" x2="416" y2="570" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="406" y="570" width="84" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="448" y="584" font-size="10.5" text-anchor="middle" fill="var(--sig)">Sign module</text>
+<line x1="506.4" y1="560" x2="506.4" y2="570" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="496.4" y="570" width="148" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="571" y="584" font-size="10.5" text-anchor="middle" fill="var(--sig)">phone signer&#x27;s wallet</text>
+<line x1="660.8" y1="560" x2="660.8" y2="570" stroke="var(--tsa)" stroke-width="1.4"/>
+<rect x="650.8" y="570" width="97" height="20" rx="10" fill="var(--surface)" stroke="var(--tsa)" stroke-width="1.6"/>
+<text x="699" y="584" font-size="10.5" text-anchor="middle" fill="var(--tsa)">TSA timestamp</text>
+<line x1="390" y1="560" x2="390" y2="622" stroke="currentColor" stroke-width="1.4" marker-end="url(#m1)"/>
+<rect x="376" y="624" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="388" y="642" class="mono" font-size="10.5" fill="var(--muted)">object · AquaSign · signature 3</text>
+<text x="388" y="660" font-size="12" fill="currentColor">completed · 4 placements incl. 1 comment</text>
+<line x1="416" y1="672" x2="416" y2="682" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="406" y="682" width="84" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="448" y="696" font-size="10.5" text-anchor="middle" fill="var(--sig)">Sign module</text>
+<line x1="506.4" y1="672" x2="506.4" y2="682" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="496.4" y="682" width="97" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="545" y="696" font-size="10.5" text-anchor="middle" fill="var(--sig)">wallet signer</text>
+<line x1="609.6" y1="672" x2="609.6" y2="682" stroke="var(--tsa)" stroke-width="1.4"/>
+<rect x="599.6" y="682" width="97" height="20" rx="10" fill="var(--surface)" stroke="var(--tsa)" stroke-width="1.6"/>
+<text x="648" y="696" font-size="10.5" text-anchor="middle" fill="var(--tsa)">TSA timestamp</text>
+<text x="736" y="30" font-size="12.5" font-weight="600" fill="currentColor">Signer claim (phone)</text>
+<rect x="736" y="512" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="748" y="530" class="mono" font-size="10.5" fill="var(--muted)">claim tree</text>
+<text x="748" y="548" font-size="12" fill="currentColor">+44… proved by texted code</text>
+<path d="M376 200.0 L252 200.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#m1)"/>
+<text x="314" y="193" font-size="10.5" text-anchor="middle" fill="var(--muted)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">pdf_tip</text>
+<path d="M612 536.0 L736 536.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#m1)"/>
+<text x="674" y="529" font-size="10.5" text-anchor="middle" fill="var(--muted)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">email_signer_map</text>
+</svg></div>
+    <figcaption>Generated from the real Aqua Sign export in aquafier-rs <code>tests/fixtures/aqua-suite/v1</code> (aqua-suite <code>6307e5a4</code>): 19 revisions in the workflow tree = 1 anchor + 5 objects + 9 signatures + 4 timestamps. The phone signer is resolved through <code>email_signer_map</code> to a wallet that signs. In this export the comment is a placement in the payload; newer suite code (<code>41ab0d2</code>) also writes stamps and comments as their own AquaStamp / AquaComment trees, named by <code>mark_tip</code>.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="tag local">aquafier-rs</span>Aqua Fire, own store</h2>
+  <p class="lede">Three trees. The signers sign the MultiSigner tree, not the workflow. The workflow tree ends with a link anchor pointing at the PDF and the signers tree, and is built again from a new genesis on every signature, so only the newest version is exported.</p>
+  <figure>
+    <div class="scroll wide"><svg viewBox="0 0 1092 408" width="1092" height="408" role="img" aria-label="Aqua Fire export: file tree, workflow tree of anchor, object and a link anchor pointing at the file and the signers tree, and the MultiSigner tree carrying the signers&#x27; signatures.">
+<defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="g2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--anchor)"/></marker></defs>
+<text x="16" y="30" font-size="12.5" font-weight="600" fill="currentColor">File tree · dummy.pdf</text>
+<rect x="16" y="64" width="236" height="48" rx="7" fill="var(--surface)" stroke="var(--anchor)" stroke-width="2"/>
+<text x="28" y="82" class="mono" font-size="10.5" fill="var(--anchor)">anchor · genesis</text>
+<text x="28" y="100" font-size="12" fill="currentColor">structural link → file template</text>
+<line x1="30" y1="112" x2="30" y2="174" stroke="currentColor" stroke-width="1.4" marker-end="url(#m2)"/>
+<rect x="16" y="176" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="28" y="194" class="mono" font-size="10.5" fill="var(--muted)">object · file</text>
+<text x="28" y="212" font-size="12" fill="currentColor">hash of the PDF bytes</text>
+<text x="376" y="30" font-size="12.5" font-weight="600" fill="currentColor">Workflow tree · AquaSign</text>
+<rect x="376" y="64" width="236" height="48" rx="7" fill="var(--surface)" stroke="var(--anchor)" stroke-width="2"/>
+<text x="388" y="82" class="mono" font-size="10.5" fill="var(--anchor)">anchor · genesis</text>
+<text x="388" y="100" font-size="12" fill="currentColor">structural link → AquaSign template</text>
+<line x1="390" y1="112" x2="390" y2="174" stroke="currentColor" stroke-width="1.4" marker-end="url(#m2)"/>
+<rect x="376" y="176" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="388" y="194" class="mono" font-size="10.5" fill="var(--muted)">object · AquaSign</text>
+<text x="388" y="212" font-size="12" fill="currentColor">pdf_tip, multi_signer_tip, signers</text>
+<line x1="390" y1="224" x2="390" y2="286" stroke="currentColor" stroke-width="1.4" marker-end="url(#m2)"/>
+<rect x="376" y="288" width="236" height="48" rx="7" fill="var(--surface)" stroke="var(--anchor)" stroke-width="2"/>
+<text x="388" y="306" class="mono" font-size="10.5" fill="var(--anchor)">anchor · links</text>
+<text x="388" y="324" font-size="12" fill="currentColor">2 compositional links</text>
+<text x="736" y="30" font-size="12.5" font-weight="600" fill="currentColor">Signers tree · MultiSigner</text>
+<rect x="736" y="64" width="236" height="48" rx="7" fill="var(--surface)" stroke="var(--anchor)" stroke-width="2"/>
+<text x="748" y="82" class="mono" font-size="10.5" fill="var(--anchor)">anchor · genesis</text>
+<text x="748" y="100" font-size="12" fill="currentColor">structural link → MultiSigner template</text>
+<line x1="750" y1="112" x2="750" y2="174" stroke="currentColor" stroke-width="1.4" marker-end="url(#m2)"/>
+<rect x="736" y="176" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="748" y="194" class="mono" font-size="10.5" fill="var(--muted)">object · MultiSigner</text>
+<text x="748" y="212" font-size="12" fill="currentColor">authorized_signers, required</text>
+<line x1="776" y1="224" x2="776" y2="234" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="766" y="234" width="123" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="827" y="248" font-size="10.5" text-anchor="middle" fill="var(--sig)">signer A (wallet)</text>
+<line x1="904.8" y1="224" x2="904.8" y2="234" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="894.8" y="234" width="123" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="956" y="248" font-size="10.5" text-anchor="middle" fill="var(--sig)">signer B (wallet)</text>
+<path d="M376 312.0 L252 200.0" fill="none" stroke="var(--anchor)" stroke-width="2" marker-end="url(#g2)"/>
+<text x="314" y="249" font-size="10.5" text-anchor="middle" fill="var(--muted)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">composition link</text>
+<path d="M612 312.0 L736 200.0" fill="none" stroke="var(--anchor)" stroke-width="2" marker-end="url(#g2)"/>
+<text x="674" y="249" font-size="10.5" text-anchor="middle" fill="var(--muted)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">composition link</text>
+</svg></div>
+    <figcaption>Generated from the real Aqua Fire export in aqua-suite <code>tests/fixtures/aqua-fire/v1</code> (aquafier-rs <code>cfa0df8</code>, dev, 23 Nov 2026): a two-signer workflow, both signers by wallet. The workflow and file trees carry no signature of their own; saved signature images are separate file trees (anchor, object), not drawn.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="tag node">aquafier-rs · AS-REQ-0062</span>Aqua Fire, shared node</h2>
+  <p class="lede">The same three trees, kept in the creator's <code>AquaSign</code> folder on the node, and grown only by appending: one workflow revision per signature, one signers revision when an e-mail signer is authorized. No link anchor; the payload names each tree by tip.</p>
+  <figure>
+    <div class="scroll wide"><svg viewBox="0 0 1452 520" width="1452" height="520" role="img" aria-label="Aqua Fire on the shared node: the workflow tree and the MultiSigner tree only grow by appended object revisions; marks are their own trees with an embedded template and a server signature.">
+<defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="g3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--anchor)"/></marker></defs>
+<text x="16" y="30" font-size="12.5" font-weight="600" fill="currentColor">File tree · the PDF</text>
+<rect x="16" y="64" width="236" height="48" rx="7" fill="var(--surface)" stroke="var(--anchor)" stroke-width="2"/>
+<text x="28" y="82" class="mono" font-size="10.5" fill="var(--anchor)">anchor · genesis</text>
+<text x="28" y="100" font-size="12" fill="currentColor">structural link → file template</text>
+<line x1="30" y1="112" x2="30" y2="174" stroke="currentColor" stroke-width="1.4" marker-end="url(#m3)"/>
+<rect x="16" y="176" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="28" y="194" class="mono" font-size="10.5" fill="var(--muted)">object · file</text>
+<text x="28" y="212" font-size="12" fill="currentColor">hash of the PDF bytes</text>
+<text x="376" y="30" font-size="12.5" font-weight="600" fill="currentColor">Workflow tree · AquaSign</text>
+<rect x="376" y="64" width="236" height="48" rx="7" fill="var(--surface)" stroke="var(--anchor)" stroke-width="2"/>
+<text x="388" y="82" class="mono" font-size="10.5" fill="var(--anchor)">anchor · genesis</text>
+<text x="388" y="100" font-size="12" fill="currentColor">structural link → AquaSign template</text>
+<line x1="390" y1="112" x2="390" y2="174" stroke="currentColor" stroke-width="1.4" marker-end="url(#m3)"/>
+<rect x="376" y="176" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="388" y="194" class="mono" font-size="10.5" fill="var(--muted)">object · AquaSign · created</text>
+<text x="388" y="212" font-size="12" fill="currentColor">pdf_tip, multi_signer_tip, signers</text>
+<line x1="390" y1="224" x2="390" y2="286" stroke="currentColor" stroke-width="1.4" marker-end="url(#m3)"/>
+<rect x="376" y="288" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="388" y="306" class="mono" font-size="10.5" fill="var(--muted)">object · appended · Alice</text>
+<text x="388" y="324" font-size="12" fill="currentColor">+ Alice&#x27;s placements (mark_tip)</text>
+<line x1="390" y1="336" x2="390" y2="398" stroke="currentColor" stroke-width="1.4" marker-end="url(#m3)"/>
+<rect x="376" y="400" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="388" y="418" class="mono" font-size="10.5" fill="var(--muted)">object · appended · Bob</text>
+<text x="388" y="436" font-size="12" fill="currentColor">+ Bob&#x27;s placements</text>
+<text x="1096" y="30" font-size="12.5" font-weight="600" fill="currentColor">Signers tree · MultiSigner</text>
+<rect x="1096" y="64" width="236" height="48" rx="7" fill="var(--surface)" stroke="var(--anchor)" stroke-width="2"/>
+<text x="1108" y="82" class="mono" font-size="10.5" fill="var(--anchor)">anchor · genesis</text>
+<text x="1108" y="100" font-size="12" fill="currentColor">structural link → MultiSigner template</text>
+<line x1="1110" y1="112" x2="1110" y2="174" stroke="currentColor" stroke-width="1.4" marker-end="url(#m3)"/>
+<rect x="1096" y="176" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="1108" y="194" class="mono" font-size="10.5" fill="var(--muted)">object · MultiSigner</text>
+<text x="1108" y="212" font-size="12" fill="currentColor">authorized: wallet signers</text>
+<line x1="1136" y1="224" x2="1136" y2="234" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="1126" y="234" width="59" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="1155" y="248" font-size="10.5" text-anchor="middle" fill="var(--sig)">creator</text>
+<line x1="1200.8" y1="224" x2="1200.8" y2="234" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="1190.8" y="234" width="46" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="1214" y="248" font-size="10.5" text-anchor="middle" fill="var(--sig)">Alice</text>
+<line x1="1110" y1="224" x2="1110" y2="286" stroke="currentColor" stroke-width="1.4" marker-end="url(#m3)"/>
+<rect x="1096" y="288" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="1108" y="306" class="mono" font-size="10.5" fill="var(--muted)">object · appended</text>
+<text x="1108" y="324" font-size="12" fill="currentColor">+ Bob&#x27;s DID (e-mail signer)</text>
+<line x1="1136" y1="336" x2="1136" y2="346" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="1126" y="346" width="33" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="1143" y="360" font-size="10.5" text-anchor="middle" fill="var(--sig)">Bob</text>
+<text x="736" y="30" font-size="12.5" font-weight="600" fill="currentColor">Mark object · stamp</text>
+<rect x="736" y="288" width="236" height="48" rx="7" fill="var(--surface)" stroke="var(--anchor)" stroke-width="2"/>
+<text x="748" y="306" class="mono" font-size="10.5" fill="var(--anchor)">anchor · genesis</text>
+<text x="748" y="324" font-size="12" fill="currentColor">structural link → stamp template</text>
+<line x1="750" y1="336" x2="750" y2="398" stroke="currentColor" stroke-width="1.4" marker-end="url(#m3)"/>
+<rect x="736" y="400" width="236" height="48" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+<text x="748" y="418" class="mono" font-size="10.5" fill="var(--muted)">object · stamp mark</text>
+<text x="748" y="436" font-size="12" fill="currentColor">+ template revision embedded</text>
+<line x1="776" y1="448" x2="776" y2="458" stroke="var(--sig)" stroke-width="1.4"/>
+<rect x="766" y="458" width="52" height="20" rx="10" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.6"/>
+<text x="792" y="472" font-size="10.5" text-anchor="middle" fill="var(--sig)">server</text>
+<path d="M376 200.0 L252 200.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#m3)"/>
+<text x="314" y="193" font-size="10.5" text-anchor="middle" fill="var(--muted)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">pdf_tip</text>
+<path d="M612 200.0 L1096 200.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#m3)"/>
+<text x="854" y="193" font-size="10.5" text-anchor="middle" fill="var(--muted)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">multi_signer_tip</text>
+<path d="M612 312.0 L736 424.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#m3)"/>
+<text x="674" y="361" font-size="10.5" text-anchor="middle" fill="var(--muted)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">mark_tip</text>
+</svg></div>
+    <figcaption>Drawn from the code on <code>feat/node-s4-workflows</code> (<code>on_node.rs</code>), not from an export: there is no exported node workflow yet. Co-signers find the workflow through a pointer file in their own space (not drawn).</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Side by side</h2>
+  <figure>
+    <div class="scroll">
+    <table>
+      <thead><tr><th></th><th class="suite">Aqua Sign</th><th class="local">Aqua Fire, own store</th><th class="node">Aqua Fire, shared node</th></tr></thead>
+      <tbody>
+        <tr><td>First revision of every tree</td><td colspan="3"><code>anchor</code> genesis, structurally linking the tree's template</td></tr>
+        <tr><td>Trees</td><td>file, workflow (newer code: plus one per stamp or comment)</td><td>file, workflow, MultiSigner, one per mark</td><td>file, workflow, MultiSigner, one per mark</td></tr>
+        <tr><td>Where a signer's signature goes</td><td>on the workflow object revision holding their placements</td><td>on the MultiSigner tree</td><td>on the MultiSigner tree</td></tr>
+        <tr><td>Who else signs</td><td>the Sign module, every revision</td><td>the server, on mark objects</td><td>the server, on mark objects</td></tr>
+        <tr><td>How the workflow grows</td><td>one object revision per step, same genesis</td><td>a new genesis per signature, then a link anchor</td><td>one object revision per signature, same genesis</td></tr>
+        <tr><td>How trees are tied</td><td>by tip in the payload</td><td>by tip, plus a compositional link anchor</td><td>by tip only</td></tr>
+        <tr><td>Timestamps</td><td>DigiCert TSA leaves on most revisions</td><td>none in this export</td><td>none by default</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </figure>
+</section>
+
+<div class="notes">
+  <div><b>Read from</b>The two export fixtures, aqua-suite <code>crates/aqua-suite-core/src/document.rs</code> and <code>crates/aqua-sign/src/lib.rs</code> (<code>41ab0d2</code>), aquafier-rs <code>marks.rs</code>, <code>routes.rs</code>, <code>on_node.rs</code> (<code>89a90b5e</code>), and the SDK's <code>AnyRevision</code>.</div>
+  <div><b>Not drawn</b>Template trees shipped beside each export, the service card, saved signature trees, and the signing order and deadline rules, which decide who may sign next but not the shape of the trees.</div>
+</div>
+</div>
+</body>
+</html>
